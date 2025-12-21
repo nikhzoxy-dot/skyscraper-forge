@@ -1,26 +1,29 @@
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Home, Users, Building2, Calendar, Gift, Mail, Menu, X } from "lucide-react";
 
-interface SidebarProps {
-  activeSection: string;
-  onNavigate: (section: string) => void;
-}
-
 const navItems = [
-  { id: "home", icon: Home, label: "Home" },
-  { id: "about", icon: Users, label: "About Us" },
-  { id: "projects", icon: Building2, label: "Projects" },
-  { id: "booking", icon: Calendar, label: "Book Site Visit" },
-  { id: "offers", icon: Gift, label: "Special Offers" },
-  { id: "contact", icon: Mail, label: "Contact Us" },
+  { id: "home", path: "/", icon: Home, label: "Home" },
+  { id: "about", path: "/about", icon: Users, label: "About Us" },
+  { id: "projects", path: "/projects", icon: Building2, label: "Projects" },
+  { id: "booking", path: "/booking", icon: Calendar, label: "Book Site Visit" },
+  { id: "offers", path: "/offers", icon: Gift, label: "Special Offers" },
+  { id: "contact", path: "/contact", icon: Mail, label: "Contact Us" },
 ];
 
-const Sidebar = ({ activeSection, onNavigate }: SidebarProps) => {
+const Sidebar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const handleNavClick = (section: string) => {
-    onNavigate(section);
+  const handleNavClick = (path: string) => {
+    navigate(path);
     setMobileMenuOpen(false);
+  };
+
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
   };
 
   return (
@@ -37,13 +40,13 @@ const Sidebar = ({ activeSection, onNavigate }: SidebarProps) => {
           {navItems.map((item, index) => (
             <button
               key={item.id}
-              onClick={() => handleNavClick(item.id)}
+              onClick={() => handleNavClick(item.path)}
               className={`nav-icon animate-slide-in group relative`}
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <item.icon 
                 className={`w-5 h-5 transition-colors ${
-                  activeSection === item.id ? "text-primary" : ""
+                  isActive(item.path) ? "text-primary" : ""
                 }`} 
               />
               <span className="absolute left-full ml-3 px-3 py-1.5 bg-card text-foreground text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-border">
@@ -85,9 +88,9 @@ const Sidebar = ({ activeSection, onNavigate }: SidebarProps) => {
             {navItems.map((item, index) => (
               <button
                 key={item.id}
-                onClick={() => handleNavClick(item.id)}
+                onClick={() => handleNavClick(item.path)}
                 className={`flex items-center gap-4 px-8 py-4 rounded-xl transition-all duration-300 animate-fade-in ${
-                  activeSection === item.id 
+                  isActive(item.path) 
                     ? "bg-primary text-primary-foreground" 
                     : "bg-secondary/50 text-foreground hover:bg-secondary"
                 }`}

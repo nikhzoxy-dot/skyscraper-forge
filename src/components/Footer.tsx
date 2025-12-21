@@ -1,17 +1,15 @@
 import { Building2, Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-interface FooterProps {
-  onNavigate: (section: string) => void;
-}
-
-const Footer = ({ onNavigate }: FooterProps) => {
+const Footer = () => {
+  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
 
   const links = [
-    { label: "Home", section: "home" },
-    { label: "Projects", section: "projects" },
-    { label: "About Us", section: "about" },
-    { label: "Contact Us", section: "contact" },
+    { label: "Home", path: "/" },
+    { label: "Projects", path: "/projects" },
+    { label: "About Us", path: "/about" },
+    { label: "Contact Us", path: "/contact" },
   ];
 
   return (
@@ -40,9 +38,9 @@ const Footer = ({ onNavigate }: FooterProps) => {
             <h4 className="font-heading font-semibold text-lg mb-6">Useful Links</h4>
             <ul className="space-y-3">
               {links.map((link) => (
-                <li key={link.section}>
+                <li key={link.path}>
                   <button
-                    onClick={() => onNavigate(link.section)}
+                    onClick={() => navigate(link.path)}
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
                     {link.label}
