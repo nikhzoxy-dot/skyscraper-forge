@@ -1,11 +1,10 @@
 import { ArrowRight, Phone } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-construction.jpg";
 
-interface HeroSectionProps {
-  onNavigate: (section: string) => void;
-}
+const HeroSection = () => {
+  const navigate = useNavigate();
 
-const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   return (
     <section id="home" className="relative min-h-screen flex items-center">
       {/* Background Image */}
@@ -42,7 +41,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
 
           <div className="flex flex-wrap gap-4 animate-fade-in delay-500">
             <button 
-              onClick={() => onNavigate("projects")}
+              onClick={() => navigate("/projects")}
               className="btn-primary flex items-center gap-2 group"
             >
               View Projects
@@ -50,7 +49,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             </button>
             
             <button 
-              onClick={() => onNavigate("booking")}
+              onClick={() => navigate("/booking")}
               className="btn-outline flex items-center gap-2"
             >
               <Phone className="w-4 h-4" />
